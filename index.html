@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Register App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- SheetJS library for Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily People Register</h1>
+
+        <!-- Registration Form -->
+        <div class="form-card">
+            <h2>Naya Entry Add Karo</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="name" required placeholder="Poora naam">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="mobile" required placeholder="10 digit number" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label>Village *</label>
+                    <input type="text" id="village" required placeholder="Gaon ka naam">
+                </div>
+                <div class="form-group">
+                    <label>ID / Aadhaar / Other</label>
+                    <input type="text" id="personId" placeholder="ID number (optional)">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="regDate">
+                </div>
+                <button type="submit" class="btn btn-primary">Register Karo</button>
+            </form>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button id="downloadExcel" class="btn btn-success">Excel Download Karo</button>
+            <button id="clearAll" class="btn btn-danger">Sab Data Clear Karo</button>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-card">
+            <h2>Registered People (<span id="totalCount">0</span>)</h2>
+            <div class="table-responsive">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Village</th>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data yahan aayega -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
